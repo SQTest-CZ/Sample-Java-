@@ -19,17 +19,17 @@ public class VulnerableService {
     private static final String DB_URL = "jdbc:mysql://localhost:3306/mydb";
     private static final String DB_USER = "root";
 
-    /**
-     * SONAR: S3649 - SQL injection vulnerability.
-     * User input is concatenated directly into the SQL query.
-     */
-    public ResultSet findUser(String username) throws Exception {
-        Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
-        Statement stmt = conn.createStatement();
-        // Noncompliant: user-controlled input flows directly into the query
-        String query = "SELECT * FROM users WHERE username = '" + username + "'";
-        return stmt.executeQuery(query);
-    }
+    // /**
+    //  * SONAR: S3649 - SQL injection vulnerability.
+    //  * User input is concatenated directly into the SQL query.
+    //  */
+    // public ResultSet findUser(String username) throws Exception {
+    //     Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
+    //     Statement stmt = conn.createStatement();
+    //     // Noncompliant: user-controlled input flows directly into the query
+    //     String query = "SELECT * FROM users WHERE username = '" + username + "'";
+    //     return stmt.executeQuery(query);
+    // }
 
     /**
      * SONAR: S2083 - Path traversal vulnerability.
